@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "id": "linspectacles-login-inspector",
+  "name": "Login Inspector",
+  "version": "0.0.12",
+  "author": "brunonlinespace",
+  "editor": "brunonlinespace",
+  "publisher": "brunonlinespace",
+  "organization_id": "linspectacles",
+  "organization_url": "https://github.com/linspectacles/",
+  "repository": "https://github.com/linspectacles/login-inspector",
+  "order": 45,
+  "entrypoint": "login_inspector/applet.py",
+  "factory": "create_applet",
+  "standalone": "standalone.py",
+  "description": "Read-only systemd-logind Sessions, Users, Seats, and Manager properties inspector.",
+  "platforms": [
+    "linux"
+  ],
+  "read_only": true
+}
