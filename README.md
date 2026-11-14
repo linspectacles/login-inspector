@@ -8,7 +8,6 @@ Current release: **0.0.12**
 
 Repository: <https://github.com/linspectacles/login-inspector>
 
-
 <p align="center">
   <a href="https://github.com/brunonlinespace/brunonlinespace/blob/main/linspectacles/login-inspector.png">
     <img
@@ -18,6 +17,7 @@ Repository: <https://github.com/linspectacles/login-inspector>
     >
   </a>
 </p>
+
 ## What Login Inspector is
 
 Login Inspector talks directly to the **system D-Bus** through `libsystemd` sd-bus and reflects what `systemd-logind` currently reports. It does not reconstruct login state by mixing command output, journal records, utmp/wtmp or process scanning.
