@@ -46,7 +46,7 @@ from .login1 import Login1Error, Login1Provider
 
 APPLET_ID = "linspectacles-login-inspector"
 APPLET_NAME = "Login Inspector"
-APPLET_VERSION = "0.0.12"
+APPLET_VERSION = "0.1.3"
 APPLET_AUTHOR = "brunonlinespace"
 APPLET_EDITOR = "brunonlinespace"
 APPLET_PUBLISHER = "brunonlinespace"

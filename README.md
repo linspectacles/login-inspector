@@ -4,21 +4,21 @@
 
 Login Inspector is a read-only graphical inspector for the current `systemd-logind` object model: Sessions, Users, Seats and a separate Manager-properties snapshot.
 
-Current release: **0.0.12**
+Current release: **0.1.3**
 
 Repository: <https://github.com/linspectacles/login-inspector>
 
 <p align="center">
-  <a href="https://github.com/brunonlinespace/brunonlinespace/blob/main/linspectacles/login-inspector.png">
+  <a href="https://github.com/linspectacles/linspectacles/blob/main/screenshots/applets/login-inspector.png">
     <img
-      src="https://raw.githubusercontent.com/brunonlinespace/brunonlinespace/main/linspectacles/login-inspector.png"
+      src="https://raw.githubusercontent.com/linspectacles/linspectacles/main/screenshots/applets/login-inspector.png"
       alt="Login Inspector screenshot"
       width="900"
     >
   </a>
 </p>
 
-## What Login Inspector is
+## Overview
 
 Login Inspector talks directly to the **system D-Bus** through `libsystemd` sd-bus and reflects what `systemd-logind` currently reports. It does not reconstruct login state by mixing command output, journal records, utmp/wtmp or process scanning.
 
@@ -36,7 +36,6 @@ The three inventories correspond directly to `org.freedesktop.login1.Session`, `
 - No dependence on `who`, `w`, `last`, journal output, `/proc`, utmp/wtmp or NSS account enumeration for the inventory.
 - Search, inventory-specific filters, configurable columns and Metadata Details.
 - Persistent view/filter/column/sort/splitter presentation state.
-- Options with Appearance, Sources, Export and About.
 - No terminate, kill, lock/unlock, linger or seat-management actions.
 
 ## Inventories
@@ -57,17 +56,17 @@ Shows seat objects, active session, number of sessions and graphical/TTY capabil
 
 **Manager Details…** uses `org.freedesktop.DBus.Properties.GetAll` against `org.freedesktop.login1.Manager` to show a separate point-in-time snapshot of manager properties. Control methods are not exposed.
 
-## Data source and transport
+## Data sources and acquisition
 
 The collector uses the system D-Bus via `libsystemd.so.0` and the `org.freedesktop.login1` interfaces directly. The applet intentionally does not parse command-line presentation tools as its source of truth.
 
-## Read-only guarantees
-
-There are no terminate, kill, activate, lock/unlock, linger, seat-attachment, shutdown/reboot, PolicyKit, `pkexec` or root actions.
-
-## Interface and export
+## Interface
 
 The inventory selector, Search/filter row, table and Metadata Details follow the LinSpectacles inspector pattern. Refresh updates the active inventory; Options provides Appearance, Sources, Export and About.
+
+## Read-only and scope boundaries
+
+There are no terminate, kill, activate, lock/unlock, linger, seat-attachment, shutdown/reboot, PolicyKit, `pkexec` or root actions.
 
 ## Useful keyboard shortcuts
 
@@ -90,6 +89,8 @@ The current source is directly runnable on Linux. Runtime requirements are delib
 - `libsystemd.so.0`, used directly for sd-bus access.
 
 A local virtual environment is a straightforward way to run the applet without installing its Python GUI dependency into the system Python environment:
+
+The standalone launcher imports the `linspectacles_login_inspector` package. If your extracted source folder has a different name (for example, `login-inspector-main` after downloading from GitHub), rename it to `linspectacles_login_inspector` first. Run the following commands from its parent directory:
 
 ```bash
 python3 -m venv .venv
@@ -119,15 +120,16 @@ The applet source is contained in:
 ```text
 linspectacles_login_inspector/
 ├── __init__.py
-├── standalone.py
-├── LICENSE
 ├── applet.json
+├── LICENSE
 ├── README.md
+├── standalone.py
 └── login_inspector/
-    ├── applet.py
+    ├── __init__.py
     ├── _support.py
-    ├── login1.py
+    ├── applet.py
     ├── icon.png
+    ├── login1.py
     └── README.md
 ```
 
@@ -135,7 +137,7 @@ linspectacles_login_inspector/
 
 ## Configuration
 
-UI preferences are stored through Qt `QSettings` under the `brunonlinespace` organisation and the applet’s application name. The exact persisted presentation fields depend on the applet, but are limited to UI/inspection presentation state such as view/filter choices, columns, sorting, splitter/layout state and Metadata Details where implemented.
+UI preferences are stored through Qt `QSettings` under the `brunonlinespace` organisation and the applet’s application name. Login Inspector saves the selected inventory, per-inventory column widths, visibility and sorting, splitter sizes for each layout, and Metadata Details visibility and layout.
 
 The applet does not use configuration persistence as a path to modify the inspected Linux subsystem.
 
@@ -151,6 +153,7 @@ GNU General Public License v3.0 or later. See [`LICENSE`](LICENSE).
 
 - LinSpectacles organisation: <https://github.com/linspectacles/>
 - LinSpectacles Hub: <https://github.com/linspectacles/linspectacles-hub>
+- LinSpectacles Fedora COPR: <https://copr.fedorainfracloud.org/coprs/brunonlinespace/linspectacles/>
 - Repository: <https://github.com/linspectacles/login-inspector>
 - Issues: <https://github.com/linspectacles/login-inspector/issues>
 
